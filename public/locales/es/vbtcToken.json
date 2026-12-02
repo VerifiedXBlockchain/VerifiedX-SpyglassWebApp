@@ -30,8 +30,10 @@
       "frostKey": "Clave pública del grupo FROST",
       "mintedAt": "Emitido",
       "backing": "Respaldo (en Bitcoin)",
-      "currentDepositAddress": "Dirección de depósito BTC (clave actual)"
+      "currentDepositAddress": "Dirección de depósito BTC (clave actual)",
+      "depositOwner": "Propietario de la bóveda:"
     },
+    "depositOwnerNote": "Comprueba que este es el propietario que esperas antes de enviar Bitcoin a esta dirección. Un depósito en la bóveda de otro propietario no se puede recuperar.",
     "balancesHeading": "Saldos",
     "badge": "vBTC",
     "pendingWithdrawal": "Retiro pendiente",

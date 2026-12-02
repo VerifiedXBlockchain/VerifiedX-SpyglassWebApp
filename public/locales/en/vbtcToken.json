@@ -30,8 +30,10 @@
       "frostKey": "FROST group public key",
       "mintedAt": "Minted",
       "backing": "Backing (held on Bitcoin)",
-      "currentDepositAddress": "BTC deposit address (current key)"
+      "currentDepositAddress": "BTC deposit address (current key)",
+      "depositOwner": "Vault owner:"
     },
+    "depositOwnerNote": "Check that this is the owner you expect before sending Bitcoin to this address. A deposit to another owner's vault cannot be recovered.",
     "balancesHeading": "Balances",
     "badge": "vBTC",
     "pendingWithdrawal": "Withdrawal pending",
