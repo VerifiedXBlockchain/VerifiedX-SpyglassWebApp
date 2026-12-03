@@ -104,6 +104,10 @@ export const VbtcTokenDetail = ({ token, heights = null }: Props) => {
             {token.deposit_address ? (
               <DetailRow label={t(watched ? "vbtcToken:detail.fields.currentDepositAddress" : "vbtcToken:detail.fields.depositAddress")} stacked>
                 <Hash value={token.deposit_address} full tone="strong" />
+                <div style={{ marginTop: 8 }} data-testid="deposit-owner">
+                  {t("vbtcToken:detail.fields.depositOwner")} <AddressLink address={token.owner_address} side={8} copy />
+                  <div>{t("vbtcToken:detail.depositOwnerNote")}</div>
+                </div>
                 <div style={{ marginTop: 8 }}>
                   <Button href={`${MEMPOOL_BASE}/address/${token.deposit_address}`} external variant="btc" size="sm" iconRight={<ExternalLinkIcon />}>
                     {t(BTC_IS_SIGNET ? "vbtcToken:detail.viewOnSignet" : "vbtcToken:detail.viewOnMempool")}

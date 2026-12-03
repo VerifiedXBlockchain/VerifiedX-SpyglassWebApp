@@ -46,6 +46,21 @@ describe("VbtcTokenDetail vault status", () => {
     expect(screen.queryByText("detail.fields.txCount")).not.toBeInTheDocument();
   });
 
+  it("names the vault's owner beside its deposit address", () => {
+    render(<VbtcTokenDetail token={token(true)} heights={HEIGHTS} />);
+    const beside = screen.getByTestId("deposit-owner");
+    expect(beside).toHaveTextContent("detail.fields.depositOwner");
+    expect(beside).toHaveTextContent("detail.depositOwnerNote");
+    expect(beside).toHaveTextContent("xOwner");
+  });
+
+  it("shows no owner note where there is no deposit address", () => {
+    const noAddress = token(true);
+    noAddress.deposit_address = "";
+    render(<VbtcTokenDetail token={noAddress} heights={HEIGHTS} />);
+    expect(screen.queryByTestId("deposit-owner")).not.toBeInTheDocument();
+  });
+
   it("keeps a pre-9.0 vault's provider totals", () => {
     render(<VbtcTokenDetail token={token(false)} heights={HEIGHTS} />);
     expect(screen.getByText("detail.fields.totalReceived")).toBeInTheDocument();
